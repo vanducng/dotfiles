@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.48.1](https://github.com/vanducng/dotfiles/compare/v0.48.0...v0.48.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **rex:** auto-restore finds a Homebrew rexurrect ([300ba64](https://github.com/vanducng/dotfiles/commit/300ba647a7e4ed96cfc005c958f850b14baef57b))
+* **rex:** meh+a finds the app named Rex, not Rex Beta ([15f30ee](https://github.com/vanducng/dotfiles/commit/15f30ee058603e78bc801220defcc59a7c8439fb))
+* **rex:** rebind keys whose actions Rex 1.0 removed ([1935a6a](https://github.com/vanducng/dotfiles/commit/1935a6a083452fae94ee9612c6e6a15ab83cff4e))
+* **skhd:** meh+a falls back to opening Rex when yabai cannot focus it ([81369cc](https://github.com/vanducng/dotfiles/commit/81369cce785b39a87aaecbe67f0e66c4044c490d))
+
 ## [0.48.0](https://github.com/vanducng/dotfiles/compare/v0.47.0...v0.48.0) (2026-11-23)
 
 
