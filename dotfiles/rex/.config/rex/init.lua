@@ -38,7 +38,7 @@ for i = 1, 9 do
     rex.bind("ctrl+[KeyX]>" .. k .. ">[Digit" .. i .. "]", "pane_goto", { index = i })
   end
 end
-px("[Semicolon]", "pane.focus_back.in_tab")
+px("[Semicolon]", "client.navigate.back")
 px("z", "pane.zoom")
 bind("ctrl+alt+z", "pane.zoom")
 px("m", "pane.split.right")
@@ -57,8 +57,8 @@ px("shift+x", "client.tab.close")
 -- Rex's own ctrl+shift+up/down never reach it; these replace its shift+cmd+arrow splits (C-x m/v split).
 for _, k in ipairs({ "up", "left" }) do bind("shift+cmd+" .. k, "client.tab.move.backward") end
 for _, k in ipairs({ "down", "right" }) do bind("shift+cmd+" .. k, "client.tab.move.forward") end
-rex.unbind("shift+cmd+[", "client.tab.previous")
-rex.unbind("shift+cmd+]", "client.tab.next")
+rex.unbind("shift+cmd+[BracketLeft]", "client.tab.previous")
+rex.unbind("shift+cmd+[BracketRight]", "client.tab.next")
 -- ctrl+alt+< and > walk every tab in sidebar order, across sessions and hosts.
 bind("ctrl+alt+[Comma]", "tab_cycle", { back = true })
 bind("ctrl+alt+[Period]", "tab_cycle")
@@ -74,12 +74,11 @@ px("0", "home")
 -- alt+shift+1-3: 1-cockpit's tabs (the board, rig tui, pi) (layout.lua).
 for i = 1, #require("layout").keys do bind("alt+shift+" .. i, "layout_goto", { index = i }) end
 -- The session picker stays on Rex's cmd+k.
-px("a", "session.recent") -- Go to Recent Session: sees every switch, cmd+k and the sidebar too
+px("a", "client.navigate.back") -- the last pane, in any tab or session; sees cmd+k and the sidebar too
 px("shift+right", "session.next")
 bind("alt+cmd+[BracketRight]", "session.next")
 px("shift+n", "session.new")
 px("shift+s", "session.rename")
-px("shift+w", "session.open_on_web")
 px("shift+i", "session_renumber")
 px("i", "tab_renumber")
 px("shift+d", "session.close")
