@@ -135,6 +135,7 @@ do
   local home = os.getenv("HOME")
   local bin = home .. "/.cargo/bin/rexurrect"
   local f = io.open(bin)
+  if not f then bin = "/opt/homebrew/bin/rexurrect"; f = io.open(bin) end
   if f then f:close() end
   if f then pcall(function()
     local r = rex.exec({ bin, "auto-restore" }, { env = {
