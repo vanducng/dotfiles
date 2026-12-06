@@ -94,7 +94,14 @@ local function host_app(host)
 end
 
 -- A connection with no window answers not_supported at once and the next one may have it; any other
--- failure, a timeout included, stops, so a slow app is never asked twice.
+-- failure, a timeout included, stops, so a slow app is never asked twice. A key press gets the error
+-- as a bare message ("Rex has no window to act in."), the CLI with "code=not_supported".
+local function no_window(err)
+  if type(err) == "table" then err = err.code or err.message or rex.json.encode(err) end
+  err = tostring(err)
+  return err:find("not_supported", 1, true) or err:find("no window", 1, true)
+end
+
 local function select_session(session_id, host, window_id)
   local args = { session_id = session_id, window_id = window_id }
   if not host then return rex.client.queue("session.select", args) end
@@ -103,7 +110,7 @@ local function select_session(session_id, host, window_id)
   for _, id in ipairs(ids) do
     local _, perr = srv.call("client.perform", { client_id = id, action = "session.select", args = args, origin = "key" })
     if not perr then return end
-    if not tostring(perr):find("code=not_supported", 1, true) then error(perr, 0) end
+    if not no_window(perr) then error(perr, 0) end
     last = perr
   end
   error("the Rex app on this Mac has no window open; open one and press the key again (" .. tostring(last) .. ")", 0)
