@@ -75,7 +75,9 @@ end
 -- session on another host is selected by asking the app, through that host, to
 -- do it. Host calls travel over the app's own connection, so whoami there names
 -- the app's node.
--- This Mac's app as HOST knows it: client ids are per server.
+-- This Mac's app as HOST knows it: client ids are per server. Rex for Mac runs two app processes
+-- and each connects to every server, so the app is every connection from this Mac's node, and only
+-- one of them has the window.
 local function host_app(host)
   local srv = rex.server(host)
   local me, err = srv.call("server.whoami")
@@ -83,18 +85,28 @@ local function host_app(host)
   if not node then error(err or ("no Tailscale identity on " .. host), 0) end
   local r, lerr = srv.call("client.list")
   if not r then error(lerr, 0) end
+  local ids = {}
   for _, c in ipairs(r.clients or {}) do
-    if c.info and c.info.kind == "app" and c.principal and c.principal.node == node then return srv, c.client_id end
+    if c.info and c.info.kind == "app" and c.principal and c.principal.node == node then ids[#ids + 1] = c.client_id end
   end
-  error("this Mac's Rex app is not connected to " .. host, 0)
+  if #ids == 0 then error("this Mac's Rex app is not connected to " .. host, 0) end
+  return srv, ids
 end
 
+-- A connection with no window answers not_supported at once and the next one may have it; any other
+-- failure, a timeout included, stops, so a slow app is never asked twice.
 local function select_session(session_id, host, window_id)
   local args = { session_id = session_id, window_id = window_id }
   if not host then return rex.client.queue("session.select", args) end
-  local srv, id = host_app(host)
-  local _, perr = srv.call("client.perform", { client_id = id, action = "session.select", args = args, origin = "key" })
-  if perr then error(perr, 0) end
+  local srv, ids = host_app(host)
+  local last
+  for _, id in ipairs(ids) do
+    local _, perr = srv.call("client.perform", { client_id = id, action = "session.select", args = args, origin = "key" })
+    if not perr then return end
+    if not tostring(perr):find("code=not_supported", 1, true) then error(perr, 0) end
+    last = perr
+  end
+  error("the Rex app on this Mac has no window open; open one and press the key again (" .. tostring(last) .. ")", 0)
 end
 
 rex.action{
