@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.49.0](https://github.com/vanducng/dotfiles/compare/v0.48.0...v0.49.0) (2026-12-06)
+
+
+### Features
+
+* **pi:** add Cursor Composer and GPT-5.6 Sol/Terra to the cpa provider ([09f9312](https://github.com/vanducng/dotfiles/commit/09f9312a036054ec69226e0595f098e65ee65aea))
+
+
+### Bug Fixes
+
+* **pi:** cap the file lists carried in compaction summaries ([c32af40](https://github.com/vanducng/dotfiles/commit/c32af402ed2184f641030641d89b10b63267af89))
+* **rex:** ask each app connection from this Mac until one has the window ([#320](https://github.com/vanducng/dotfiles/issues/320)) ([af201a2](https://github.com/vanducng/dotfiles/commit/af201a2e36b2dd64423970c0f05b52e522f1143b))
+* **rex:** auto-restore finds a Homebrew rexurrect ([300ba64](https://github.com/vanducng/dotfiles/commit/300ba647a7e4ed96cfc005c958f850b14baef57b))
+* **rex:** meh+a finds the app named Rex, not Rex Beta ([15f30ee](https://github.com/vanducng/dotfiles/commit/15f30ee058603e78bc801220defcc59a7c8439fb))
+* **rex:** rebind keys whose actions Rex 1.0 removed ([1935a6a](https://github.com/vanducng/dotfiles/commit/1935a6a083452fae94ee9612c6e6a15ab83cff4e))
+* **rex:** use Rex's own session restore instead of rexurrect ([9ba93b0](https://github.com/vanducng/dotfiles/commit/9ba93b0ced91bb4af38d269dfc62c37db9374a70))
+* **skhd:** meh+a falls back to opening Rex when yabai cannot focus it ([81369cc](https://github.com/vanducng/dotfiles/commit/81369cce785b39a87aaecbe67f0e66c4044c490d))
+
 ## [0.48.0](https://github.com/vanducng/dotfiles/compare/v0.47.0...v0.48.0) (2026-11-23)
 
 
