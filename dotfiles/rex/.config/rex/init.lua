@@ -129,19 +129,3 @@ for c in ("abcdefghijklmnopqrstuvwxyz"):gmatch(".") do
   bind("mark/" .. c, "rb_mark_set", { letter = c })
 end
 bind("mark/escape", "rb_leave")
-
--- rexurrect: restore saved sessions (and resume agents) when the server starts.
-do
-  local home = os.getenv("HOME")
-  local bin = home .. "/.cargo/bin/rexurrect"
-  local f = io.open(bin)
-  if not f then bin = "/opt/homebrew/bin/rexurrect"; f = io.open(bin) end
-  if f then f:close() end
-  if f then pcall(function()
-    local r = rex.exec({ bin, "auto-restore" }, { env = {
-      REXURRECT_STATE_DIR = home .. "/.local/state/rexurrect",
-      REXURRECT_CONFIG = home .. "/.config/rexurrect/config.toml",
-    } })
-    if r then io.stderr:write(r.stderr) end
-  end) end
-end
