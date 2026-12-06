@@ -116,4 +116,56 @@ actions.session_layout.run(context, {})
 assert(#created == 1 and created[1] == "rig", "restore the missing named tab despite unrelated tabs")
 actions.session_layout.run(context, {})
 assert(#created == 1, "layout recovery must be idempotent")
+-- Rex for Mac holds two connections to a server for one app, and only one has the window: the host
+-- and session keys ask each connection from this Mac's node until one selects.
+local DECLINE = 'stream response "control-1" failed: Rex has no window to act in. (status=400 code=not_supported)'
+local TIMEOUT = 'stream response "control-2" failed: "mac" did not answer within 5s (status=504 code=timeout)'
+local performed, answers = {}, {}
+local function app(id, node) return { client_id = id, info = { kind = "app", label = "Mac" }, principal = { node = node } } end
+rex.servers = function() return { "mini" } end
+rex.server = function() return { call = function(method, args)
+  if method == "server.whoami" then return { principal = { node = "mac" } } end
+  if method == "client.list" then
+    return { clients = { { client_id = "cli", info = { kind = "cli" }, principal = { node = "mac" } },
+      app("other", "mini"), app("first", "mac"), app("second", "mac") } }
+  end
+  if method == "client.perform" then
+    performed[#performed + 1] = args.client_id
+    if answers[args.client_id] then return nil, answers[args.client_id] end
+    return { performed_by = args.client_id }
+  end
+  if method == "session.list" then return { sessions = { { session_id = "m1" }, { session_id = "m2" } } } end
+  if method == "session.view" then
+    return { windows = { { window_id = "mw1", layers = { { blocks = { { block_id = "source" } } } } },
+      { window_id = "mw2", layers = {} } } }
+  end
+  return {}
+end } end
+package.loaded.hosts.order = { "mac-a", "mini" }
+local on_mini = { session_id = "m1", block_id = "source", client_id = "app", server = "mini" }
+local keys = {
+  session_goto = function() return actions.session_goto.run(on_mini, { index = 2 }) end,
+  host_goto = function() return actions.host_goto.run({ session_id = "s", block_id = "source", client_id = "app" }, { index = 2 }) end,
+  tab_cycle = function() return actions.tab_cycle.run(on_mini, {}) end,
+  tab_goto = function() return actions.tab_goto.run(on_mini, { index = 2 }) end,
+}
+rex.session.view = function() return { windows = { { window_id = "mw1" }, { window_id = "mw2" } } } end
+for _, name in ipairs({ "session_goto", "host_goto", "tab_cycle", "tab_goto" }) do
+  performed, answers = {}, { first = DECLINE }
+  local ok, err = pcall(keys[name])
+  assert(ok, name .. " must select through the connection that has the window: " .. tostring(err))
+  assert(table.concat(performed, ",") == "first,second", name .. " asks each connection in turn: " .. table.concat(performed, ","))
+  performed, answers = {}, {}
+  assert(pcall(keys[name]))
+  assert(table.concat(performed, ",") == "first", name .. " does not ask the second once the first selected")
+  performed, answers = {}, { first = TIMEOUT }
+  ok, err = pcall(keys[name])
+  assert(not ok and tostring(err):match("code=timeout"), name .. " stops on a failure that is not a missing window: " .. tostring(err))
+  assert(table.concat(performed, ",") == "first", name .. " does not ask another connection after a timeout")
+  performed, answers = {}, { first = DECLINE, second = DECLINE }
+  ok, err = pcall(keys[name])
+  assert(not ok and tostring(err):match("has no window open"), name .. " says why no connection could select: " .. tostring(err))
+  assert(tostring(err):match("Rex has no window to act in"), name .. " keeps Rex's own words")
+end
+
 print("rex actions: floating pickers and named-tab recovery passed")
