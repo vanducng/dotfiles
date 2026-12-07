@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.49.1](https://github.com/vanducng/dotfiles/compare/v0.49.0...v0.49.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **rex:** copy mode yanks reach the Mac from any host ([9cb2291](https://github.com/vanducng/dotfiles/commit/9cb2291e83375d1f9b8b91031c63d4eecb9ad026))
+* **rex:** ctrl+alt+N reaches a host whose first app connection has no window ([a5884a0](https://github.com/vanducng/dotfiles/commit/a5884a0d5c772d9ea6f2406d3ba7c465aaaf92fd))
+
 ## [0.49.0](https://github.com/vanducng/dotfiles/compare/v0.48.0...v0.49.0) (2026-12-06)
 
 
