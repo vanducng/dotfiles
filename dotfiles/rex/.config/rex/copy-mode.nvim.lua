@@ -1,3 +1,5 @@
+-- OSC 52 through the terminal, so a yank on another host lands on the Mac running the Rex app.
+vim.g.clipboard = "osc52"
 vim.opt.clipboard = "unnamedplus"
 vim.bo.modifiable = false
 vim.keymap.set("n", "q", "<cmd>qa!<cr>")

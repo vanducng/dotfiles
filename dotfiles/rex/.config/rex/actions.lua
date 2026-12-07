@@ -932,7 +932,7 @@ init="${XDG_CONFIG_HOME:-$HOME/.config}/rex/copy-mode.nvim.lua"
 if [ -r "$init" ]; then
   REX_COPY_NOTE="$4" REX_COPY_INIT="$init" nvim -i NONE -n -R + -c 'lua dofile(vim.env.REX_COPY_INIT)' "$f"
 else
-  nvim -i NONE -n -R + -c "set clipboard=unnamedplus nomodifiable" -c "nnoremap q <cmd>qa!<cr>" -c "nnoremap <C-c> <cmd>qa!<cr>" "$f"
+  nvim -i NONE -n -R + -c "let g:clipboard = 'osc52' | set clipboard=unnamedplus nomodifiable" -c "nnoremap q <cmd>qa!<cr>" -c "nnoremap <C-c> <cmd>qa!<cr>" "$f"
 fi]=]
 
 rex.action{
