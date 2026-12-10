@@ -218,5 +218,7 @@
   "agentPushNotifEnabled": true,
   "feedbackSurveyState": {
     "lastShownTime": 1754065071861
-  }
+  },
+  "editorMode": "vim",
+  "preferredNotifChannel": "ghostty"
 }
