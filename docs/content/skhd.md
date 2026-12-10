@@ -84,6 +84,7 @@ All application shortcuts use the `meh` key (ctrl+alt+shift) for consistency and
 | `cmd + shift + y` | CleanShot X | Open capture history (URL scheme; CleanShot's own hotkey does not fire) |
 | `cmd + shift + u` | CleanShot X | Restore the last closed capture |
 | `meh + v` | Grok Bot | Grok desktop app on space 16 |
+| `meh + 4` | Claude | Claude desktop app on space 16 |
 | `meh + l` | Perplexity | AI search engine |
 | `meh + i` | Structured | Task and time management |
 | `meh + w` | LibreOffice | Office suite on space 10 |
