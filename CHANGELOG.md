@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.50.0](https://github.com/vanducng/dotfiles/compare/v0.49.1...v0.50.0) (2026-12-10)
+
+
+### Features
+
+* **skhd:** meh+4 opens Claude desktop on space 16 ([0401699](https://github.com/vanducng/dotfiles/commit/0401699ae76b216619ba2559845eb0adf43d0915))
+
 ## [0.49.1](https://github.com/vanducng/dotfiles/compare/v0.49.0...v0.49.1) (2026-12-07)
 
 
