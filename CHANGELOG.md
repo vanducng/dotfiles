@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.50.0](https://github.com/vanducng/dotfiles/compare/v0.49.1...v0.50.0) (2026-12-13)
+
+
+### Features
+
+* **skhd:** meh+4 opens Claude desktop on space 16 ([0401699](https://github.com/vanducng/dotfiles/commit/0401699ae76b216619ba2559845eb0adf43d0915))
+
+
+### Bug Fixes
+
+* **rex:** drop the Shift-Cmd-[ and ] unbinds Rex 1.0 has nothing under ([15f79c8](https://github.com/vanducng/dotfiles/commit/15f79c8137f0d41087b6f28fb34feb3417c7f681))
+
 ## [0.49.1](https://github.com/vanducng/dotfiles/compare/v0.49.0...v0.49.1) (2026-12-07)
 
 
