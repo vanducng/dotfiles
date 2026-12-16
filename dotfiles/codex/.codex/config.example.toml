@@ -164,3 +164,9 @@ url = "https://mcp.exa.ai/mcp"
 [mcp_servers.context7]
 url = "https://mcp.context7.com/mcp"
 # END OPENRIG MANAGED CODEX CONFIG FRAGMENT: shared:codex-default-config
+
+[mcp_servers.paper]
+command = "/bin/bash"
+args = ["-lc", "exec \"$HOME/.paper/bin/paper\" mcp"]
+enabled = true
+startup_timeout_sec = 30

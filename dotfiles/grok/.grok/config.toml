@@ -103,3 +103,9 @@ args = [
 ]
 enabled = true
 startup_timeout_sec = 60
+
+[mcp_servers.paper]
+command = "/bin/bash"
+args = ["-lc", "exec \"$HOME/.paper/bin/paper\" mcp"]
+enabled = true
+startup_timeout_sec = 30

@@ -29,7 +29,7 @@ If `~/.grok/config.toml` already exists as a real file, back it up before the fi
 - Claude/Cursor **skills, rules, agents, and MCPs** stay enabled via `[compat.*]`.
 - Claude/Cursor **hooks** are disabled (`hooks = false`) so native `~/.grok/hooks` own lifecycle automation and do not double-fire.
 - Extra skill root: `~/skills`.
-- Native MCP servers: `miudb`, `playwright` (no secrets in the managed file).
+- Native MCP servers: `miudb`, `playwright`, and `paper` (`$HOME/.paper/bin/paper mcp`, no secrets in the managed file). Hosts without Paper Desktop cannot start that server; use `https://mcp.paper.design` there instead of adding a second Paper server.
 - Status line: `[ui.status_line]` runs `~/.local/bin/agent-statusline`, the same line as Claude Code (see [Claude Code](/ai/claude-code/#status-line)). Grok reads it at startup, and the row shows once the first prompt opens the agent view.
 
 ## Hooks

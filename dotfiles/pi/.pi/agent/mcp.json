@@ -12,6 +12,14 @@
     },
     "rex-community": {
       "url": "https://www.superlogical.com/rex/community-mcp"
+    },
+    "paper": {
+      "type": "stdio",
+      "command": "/bin/bash",
+      "args": [
+        "-lc",
+        "exec \"$HOME/.paper/bin/paper\" mcp"
+      ]
     }
   }
 }

@@ -27,6 +27,7 @@ These are the cases where two skills look interchangeable but aren't.
 | Situation | Skill | Not |
 |---|---|---|
 | Replicate a mockup / screenshot / video | `frontend-design` | `uiuxdesign` |
+| Read or edit a Paper canvas, or design-to-code from Paper | `paper` | `uiuxdesign` |
 | Design-quality scoring, a11y audit, design system | `uiuxdesign` | `frontend-design` |
 | Locate files, models, IaC, pipelines before editing | `scout` | plain grep |
 | Run SQL against a saved connection | `miudb` | `databases` |
