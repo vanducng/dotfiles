@@ -74,6 +74,8 @@ function zvm_vi_yank() {
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f $HOME/.p10k.zsh ]] || source $HOME/.p10k.zsh
+# OpenRig seat shells: no one reads their prompt, so skip the ~17 MB gitstatusd per seat.
+[[ -n ${OPENRIG_NODE_ID:-} ]] && typeset -g POWERLEVEL9K_DISABLE_GITSTATUS=true
 
 
 # Keeps PATH free of duplicates; a later prepend of an existing entry moves it to the front.
