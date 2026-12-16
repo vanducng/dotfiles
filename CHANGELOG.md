@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.51.0](https://github.com/vanducng/dotfiles/compare/v0.50.0...v0.51.0) (2026-12-16)
+
+
+### Features
+
+* connect coding agents to Paper MCP ([11b5a1e](https://github.com/vanducng/dotfiles/commit/11b5a1ec6c4eff1359e088f3c9f16b5946df798a))
+
 ## [0.50.0](https://github.com/vanducng/dotfiles/compare/v0.49.1...v0.50.0) (2026-12-13)
 
 
