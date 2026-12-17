@@ -24,7 +24,8 @@ jobs:
       HOMEBREW_NO_ENV_HINTS: 1
       # lua@5.4, not lua (5.5): yazi runs its plugins on Lua 5.4, and 5.5 rejects code valid there (read-only loop variables)
       # bash: the scripts are #!/usr/bin/env bash and use bash 4+ (mapfile, associative arrays); macOS ships 3.2
-      BREW_TOOLS: bash stow jq yq neovim lua@5.4 luajit yazi tmux shellcheck
+      # coreutils: gtimeout, for the tests that bound a run
+      BREW_TOOLS: bash coreutils stow jq yq neovim lua@5.4 luajit yazi tmux shellcheck
       PI_VERSION: 1.10.0
     steps:
       - uses: actions/checkout@v6

@@ -103,9 +103,10 @@ PY
 printf '{"hook_event_name":"Stop"}' | env -u TMUX -u TMUX_PANE -u REX_BLOCK TERM=xterm-256color "$script"
 printf 'not json' | REX_BLOCK=block:1 TERM=xterm-256color "$script"
 
-# A wrong --spin call does nothing and exits 0.
+# A wrong --spin call does nothing and exits 0. macOS has no timeout(1): Homebrew's coreutils names it gtimeout.
+bound=$(command -v timeout || command -v gtimeout || true)
 for args in "--spin" "--spin base" "--spin base notapid /dev/null" "--spin base 1 /dev/null extra"; do
   # shellcheck disable=SC2086
-  timeout 5 /usr/bin/python3 "$script" $args || { echo "rex-title-spinner: $args failed" >&2; exit 1; }
+  ${bound:+"$bound" 5} /usr/bin/python3 "$script" $args || { echo "rex-title-spinner: $args failed" >&2; exit 1; }
 done
 echo "rex-title-spinner: ok"
