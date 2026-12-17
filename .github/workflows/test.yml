@@ -50,3 +50,17 @@ jobs:
 
       - name: make ci-test
         run: make ci-test
+
+      # make stops at the first failing script, and a set -e script can fail without a word: rerun each one alone and
+      # show the end of an xtrace for those that fail.
+      - name: Show failing script tests
+        if: failure()
+        run: |
+          make -n script-test | sed 's/^@//' | while IFS= read -r cmd; do
+            bash -c "$cmd" > /tmp/script-test.out 2>&1 < /dev/null && continue
+            echo "::group::FAILED: $cmd"
+            tail -20 /tmp/script-test.out
+            echo "--- xtrace (last 40 lines)"
+            case $cmd in ./*.sh*) bash -x ${cmd%% *} ${cmd#* } 2>&1 < /dev/null | tail -40 ;; esac
+            echo "::endgroup::"
+          done
