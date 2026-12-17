@@ -134,6 +134,19 @@ ok("an answer names its question and says when it is the recommendation", ansLin
 ok("several choices and an Other, each kept on the line, and a note", ansLines.includes('   Answer: Queue depth End your reply with: y, Budget spent; Other: "Disk full"') && ansLines.includes("   Note: Office hours only.") && !ansLines.some(l => l.includes("Budget spent (your")), JSON.stringify(ansLines));
 ok("a free-text answer is quoted, and the seat is told how to settle it with who answered", ansLines.includes('   Answer: "We pause retries per partner."') && ansLines.some(l => l.startsWith("Apply each answer in its document:") && l.includes("`Answered: Sample Owner End your reply with: x, <YYYY-MM-DD>`")) && ansLines.filter(l => l.startsWith("End your reply")).length === 1, JSON.stringify(ansLines));
 
+console.log("an idea note: the seat is told to add it with board.cjs idea, and only then");
+const ideaBatch = "2026-11-09T01-00-05-800Z-ffffcc";
+faux.setResponses([reply("i1: applied\ni2: applied")]);
+queue({ id: ideaBatch, board, received_at: "2026-11-09T01:00:05Z", notes: [
+  { id: "i1", kind: "idea", anchor: "Doc › Context › paragraph 1", quote: "", text: "Show each partner's budget.", key: "doc:design/d-context/p#0123abcd", state: "kept" },
+  { id: "i2", kind: "change", anchor: "slice 02", quote: "", text: "Move it to done." },
+] });
+ok("it is answered", await until(() => fb("done", ideaBatch)), JSON.stringify(fb("status", ideaBatch)));
+const ideaLines = (seen.at(-1) || "").split("\n");
+ok("the idea note is listed with its kind", ideaLines.includes("1. [i1 · idea] on Doc › Context › paragraph 1 [doc:design/d-context/p#0123abcd]") && ideaLines.includes("   Show each partner's budget."), JSON.stringify(ideaLines));
+ok("one line names the idea command for this batch", ideaLines.filter(l => l.startsWith("Add each idea note")).length === 1 && ideaLines.includes(`Add each idea note to the board's ideas document with \`node ${cli} idea ${board} --feedback ${ideaBatch} --note <note id>\`; never type its words into ideas.md yourself.`), JSON.stringify(ideaLines));
+ok("a batch without an idea note has no idea line", !(notesPrompt || "").includes("idea") && !ansLines.some(l => l.includes("ideas document")), notesPrompt);
+
 console.log("items whose id is not a plain file name");
 const badFile = "2026-11-09T01-00-06-000Z-gggggg", numFile = "2026-11-09T01-00-07-000Z-hhhhhh", afterBad = "2026-11-09T01-00-08-000Z-iiiiii";
 faux.setResponses([reply("after the bad ones")]);
