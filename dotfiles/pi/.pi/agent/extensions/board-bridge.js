@@ -83,6 +83,14 @@ const NOTE_STATES = {
   detached: "detached: its block is gone or no single place fits; the quote is the text it was written on",
 };
 
+// An answer to a question card: the picked choices, marked when they are exactly the recommendation, and any Other or
+// free-text answer.
+function answerOf(n) {
+  const picked = (Array.isArray(n.choices) ? n.choices : []).map(oneLine).join(", ");
+  const other = n.other ? (n.free === true ? `"${oneLine(n.other)}"` : `Other: "${oneLine(n.other)}"`) : "";
+  return [picked && `${picked}${n.recommended === true ? " (your recommendation)" : ""}`, other].filter(Boolean).join("; ") || "no choice";
+}
+
 function prompt(fb, dir) {
   const board = path.relative(root, dir);
   if (fb.kind === "chat") {
@@ -94,10 +102,18 @@ function prompt(fb, dir) {
       ...(fb.quote ? [`Quote: "${oneLine(fb.quote)}"`] : []),
     ].join("\n");
   }
-  const lines = fb.notes.map((n, i) => `${i + 1}. [${oneLine(n.id)} · ${n.kind}] on ${oneLine(n.anchor) || "the board"}${n.key ? ` [${oneLine(n.key)}]` : ""}${Object.hasOwn(NOTE_STATES, n.state) ? ` (${NOTE_STATES[n.state]})` : ""}${n.quote ? ` (quote: "${oneLine(n.quote)}")` : ""}\n   ${n.text.replace(/\n/g, "\n   ")}`);
+  const where = n => `${n.key ? ` [${oneLine(n.key)}]` : ""}${Object.hasOwn(NOTE_STATES, n.state) ? ` (${NOTE_STATES[n.state]})` : ""}`;
+  const lines = fb.notes.map((n, i) => n.kind === "answer"
+    ? `${i + 1}. [${oneLine(n.id)} · answer] to "${oneLine(n.quote)}"${where(n)}\n   Answer: ${answerOf(n)}${n.text ? `\n   Note: ${n.text.replace(/\n/g, "\n   ")}` : ""}`
+    : `${i + 1}. [${oneLine(n.id)} · ${n.kind}] on ${oneLine(n.anchor) || "the board"}${where(n)}${n.quote ? ` (quote: "${oneLine(n.quote)}")` : ""}\n   ${n.text.replace(/\n/g, "\n   ")}`);
+  // Answers settle their questions in the document, with who answered and when, so the card shows it.
+  const answered = fb.notes.some(n => n.kind === "answer")
+    ? [`Apply each answer in its document: check the chosen choice (\`- [x]\`), or add \`Answer: <text>\` to a free-text question, and add \`Answered: ${fb.who ? oneLine(fb.who) : "the operator"}, <YYYY-MM-DD>\` under it.`]
+    : [];
   return [
     `Board feedback from the operator, sent from the tracking board ${board} (feedback ${fb.id}).`,
     `Apply each note: change ${board}/board.json and the git records where a note asks for it, send build work to the rig's owner seat, then run \`node ${render} render ${board}\`.`,
+    ...answered,
     "End your reply with one line per note: `<note id>: applied | deferred | needs you - <why>`.",
     "",
     ...lines,
