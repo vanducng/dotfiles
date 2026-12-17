@@ -22,7 +22,8 @@ jobs:
       HOMEBREW_NO_AUTO_UPDATE: 1
       HOMEBREW_NO_INSTALL_CLEANUP: 1
       HOMEBREW_NO_ENV_HINTS: 1
-      BREW_TOOLS: stow jq yq neovim lua luajit yazi tmux shellcheck
+      # lua@5.4, not lua (5.5): yazi runs its plugins on Lua 5.4, and 5.5 rejects code valid there (read-only loop variables)
+      BREW_TOOLS: stow jq yq neovim lua@5.4 luajit yazi tmux shellcheck
       PI_VERSION: 1.10.0
     steps:
       - uses: actions/checkout@v6
@@ -42,6 +43,7 @@ jobs:
       - name: Install tools
         run: |
           brew install $BREW_TOOLS
+          echo "$(brew --prefix lua@5.4)/bin" >> "$GITHUB_PATH"
           npm install -g "@earendil-works/pi-coding-agent@$PI_VERSION"
 
       - name: make ci-test
