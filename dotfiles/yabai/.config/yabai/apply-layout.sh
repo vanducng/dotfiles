@@ -33,6 +33,7 @@ Dia:4
 Google Chrome:4
 Aside:3
 Cursor:5
+Grok Build:5
 Preview:6
 Foxit PDF Reader:6
 Alter:7
@@ -71,6 +72,7 @@ window_ids() {
 # bsp-split the window already there.
 yabai -m space 9 --label mac-mini >/dev/null 2>&1 || true
 yabai -m space 9 --layout stack >/dev/null 2>&1 || true
+yabai -m space 5 --layout stack >/dev/null 2>&1 || true
 yabai -m space 12 --layout stack >/dev/null 2>&1 || true
 yabai -m space 14 --layout stack >/dev/null 2>&1 || true
 yabai -m space 16 --layout stack >/dev/null 2>&1 || true
@@ -91,10 +93,10 @@ done
 # matching window back, including ones the id loop could not address.
 yabai -m rule --apply >/dev/null 2>&1 || true
 
-# Zalo and Telegram belong on the built-in display. Their numbered desktops
-# (11 and 12) count only when those desktops are actually on display 2.
+# Zalo, Telegram, Paper and draw.io belong on the built-in display. Their numbered
+# desktops (11, 12, 18, 19) count only when those desktops are actually on display 2.
 # Otherwise each gets its own empty built-in desktop, skipping LibreOffice, Slack, kitty,
-# the AI apps, and ego.
+# the AI apps, ego, Paper and draw.io.
 place_on_builtin() {
     app=$1
     preferred=$2
@@ -109,7 +111,7 @@ place_on_builtin() {
         others=$(yabai -m query --windows --space "$cur_space" 2>/dev/null | jq --arg app "$app" '[.[] | select(."is-sticky"!=true and ((.app|gsub("\u200e";"")) != $app))] | length')
     fi
     # Stay put only when this app already has that built-in desktop to itself.
-    if [ "$cur_disp" = "2" ] && [ "$others" -eq 0 ] && [ "$cur_space" != "10" ] && [ "$cur_space" != "14" ] && [ "$cur_space" != "15" ] && [ "$cur_space" != "16" ] && [ "$cur_space" != "17" ]; then
+    if [ "$cur_disp" = "2" ] && [ "$others" -eq 0 ] && [ "$cur_space" != "10" ] && [ "$cur_space" != "14" ] && [ "$cur_space" != "15" ] && [ "$cur_space" != "16" ] && [ "$cur_space" != "17" ] && [ "$cur_space" != "18" ] && [ "$cur_space" != "19" ]; then
         return 0
     fi
     if [ "$disp" = "2" ]; then
@@ -118,7 +120,7 @@ place_on_builtin() {
         wins=$(yabai -m query --windows 2>/dev/null)
         target=$(yabai -m query --spaces --display 2 2>/dev/null | jq -r --arg app "$app" --argjson wins "$wins" '
             [ .[] | select(."is-native-fullscreen"==false) | .index ] as $spaces
-            | [ $spaces[] | select(. != 10 and . != 14 and . != 15 and . != 16 and . != 17) ] as $cands
+            | [ $spaces[] | select(. != 10 and . != 14 and . != 15 and . != 16 and . != 17 and . != 18 and . != 19) ] as $cands
             | [ $cands[] | select(. as $s |
                 [ $wins[]
                   | select(
@@ -143,5 +145,7 @@ place_on_builtin() {
 }
 place_on_builtin "Zalo" 11
 place_on_builtin "Telegram" 12
+place_on_builtin "Paper" 18
+place_on_builtin "draw.io" 19
 
 "$HOME/.config/yabai/arrange-displays.sh"

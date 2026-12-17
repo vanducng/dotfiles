@@ -25,7 +25,7 @@ All application shortcuts use the `meh` key (ctrl+alt+shift) for consistency and
 
 ### Space map
 
-18 spaces. The primary display holds 1-9. The built-in display holds 10-18, including every messaging app.
+19 spaces. The primary display holds 1-9. The built-in display holds 10-19, including every messaging app.
 
 | Space | Display | App |
 |-------|---------|-----|
@@ -33,7 +33,7 @@ All application shortcuts use the `meh` key (ctrl+alt+shift) for consistency and
 | 2 | 1 | Ghostty (Herdr) |
 | 3 | 1 | Aside |
 | 4 | 1 | Chrome, Dia |
-| 5 | 1 | Cursor |
+| 5 | 1 | Grok Build, Cursor (stack) |
 | 6 | 1 | Preview, Foxit |
 | 7 | 1 | Alter |
 | 8 | 1 | Obsidian |
@@ -46,6 +46,8 @@ All application shortcuts use the `meh` key (ctrl+alt+shift) for consistency and
 | 15 | 2 | kitty |
 | 16 | 2 | ChatGPT, Claude, Codex, Grok (stack) |
 | 17 | 2 | ego lite |
+| 18 | 2 | Paper |
+| 19 | 2 | draw.io |
 
 ### Development Tools
 | Shortcut | Application | Description |
@@ -57,7 +59,7 @@ All application shortcuts use the `meh` key (ctrl+alt+shift) for consistency and
 | `cmd + shift + opt + g` | Sysmon right of Dia | Hub on the right quarter of Dia's space. Press again to focus it |
 | `cmd + shift + opt + r` | Sysmon left of Aside | Hub on the left quarter of Aside's space. Press again to focus it |
 | `cmd + shift + opt + t` | Sysmon right of Aside | Hub on the right quarter of Aside's space. Press again to focus it |
-| `meh + g` | Cursor | AI-powered code editor on space 5 |
+| `meh + g` | Grok Build | Grok Build desktop on space 5 (stacked with Cursor, which has no hotkey) |
 | `meh + h` | Alter | Chat hub on space 7 |
 
 ### Browsers & Communication
@@ -85,6 +87,8 @@ All application shortcuts use the `meh` key (ctrl+alt+shift) for consistency and
 | `cmd + shift + u` | CleanShot X | Restore the last closed capture |
 | `meh + v` | Grok Bot | Grok desktop app on space 16 |
 | `meh + 4` | Claude | Claude desktop app on space 16 |
+| `meh + 5` | Paper | Paper desktop on the built-in display (space 18) |
+| `meh + 6` | draw.io | draw.io desktop on the built-in display (space 19) |
 | `meh + l` | Perplexity | AI search engine |
 | `meh + i` | Structured | Task and time management |
 | `meh + w` | LibreOffice | Office suite on space 10 |

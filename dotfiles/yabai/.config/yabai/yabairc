@@ -44,7 +44,7 @@ yabai -m config insert_feedback_color       0x00010101
 # yabai -m config external_bar              all:5:5
 
 # -----------------------------------------------------------------------------
-# Multi-display reconcile - 18 spaces. Display 1 holds 1-9, display 2 holds 10-18.
+# Multi-display reconcile - 19 spaces. Display 1 holds 1-9, display 2 holds 10-19.
 # The built-in display loses desktops on restart. apply-layout.sh creates the
 # missing ones on that display and re-pins windows. It also runs on hot-plug,
 # and once more after login because the built-in display shows up late.
@@ -60,7 +60,7 @@ yabai -m signal --add event=display_removed \
 # -----------------------------------------------------------------------------
 yabai -m rule --add app=".*"                          sub-layer=normal
 
-# Pin apps to specific spaces (by index). 18 spaces: D1=1-9, D2=10-18.
+# Pin apps to specific spaces (by index). 19 spaces: D1=1-9, D2=10-19.
 # 1 Rex  2 Ghostty  3 Aside  4 Chrome+Dia  5 Cursor  6 PDF  7 Alter  8 Obsidian
 # 9 Jump Desktop, on the primary display so a remote screen gets the big monitor
 # Display 2: 10 LibreOffice, Zalo and Telegram (their own desktops), Discord+WhatsApp, 13 Arc, 14 Slack+Cliq, 15 kitty, 16 AI, 17 ego
@@ -73,6 +73,7 @@ yabai -m rule --add app="^Dia$"                       space=4
 yabai -m rule --add app="^Google Chrome$"             space=4
 yabai -m rule --add app="^Aside$"                     space=3
 yabai -m rule --add app="^Cursor$"                    space=5
+yabai -m rule --add app="^Grok Build$"                space=5
 yabai -m rule --add app="^Preview$"                   space=6
 yabai -m rule --add app="^Foxit PDF Reader$"          space=6
 yabai -m rule --add app="^Alter$"                     space=7 manage=off
@@ -93,6 +94,8 @@ yabai -m rule --add app="^ChatGPT$"                   space=16
 yabai -m rule --add app="^Claude$"                    space=16
 yabai -m rule --add app="^Grok Bot$"                  space=16
 yabai -m rule --add app="^ego lite$"                  space=17
+yabai -m rule --add app="^Paper$"                     display=2
+yabai -m rule --add app="^draw\.io$"                  display=2
 
 # Rules only fire on window creation. apply-layout.sh moves windows that are
 # already open, stacks the shared desktops, and rebuilds the built-in row.

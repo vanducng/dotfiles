@@ -170,3 +170,9 @@ command = "/bin/bash"
 args = ["-lc", "exec \"$HOME/.paper/bin/paper\" mcp"]
 enabled = true
 startup_timeout_sec = 30
+
+[mcp_servers.drawio]
+command = "/bin/bash"
+args = ["-lc", "exec python3 \"$HOME/.vd/skills/skills/drawio-skill/scripts/diagramctl_mcp.py\""]
+enabled = true
+startup_timeout_sec = 30

@@ -25,6 +25,7 @@ This links `cliproxy-muse.config.toml`, `hooks.json` and the hooks into `~/.code
 - Sound hooks play on approval requests and turn completion.
 - OpenAI developer docs MCP is configured as `openaiDeveloperDocs`.
 - Paper MCP is `paper`: `$HOME/.paper/bin/paper mcp`. It needs Paper Desktop on that machine. Do not also add `https://mcp.paper.design`.
+- drawio MCP is `drawio`: the drawio-skill's `diagramctl_mcp.py` under `$HOME/.vd/skills`. It builds, syncs, queries and reviews `.drawio` files and never opens the desktop app.
 - Current Codex plugins for Browser, GitHub, Documents, Spreadsheets, and Presentations stay enabled.
 
 ## miudb MCP

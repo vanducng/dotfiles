@@ -20,6 +20,14 @@
         "-lc",
         "exec \"$HOME/.paper/bin/paper\" mcp"
       ]
+    },
+    "drawio": {
+      "type": "stdio",
+      "command": "/bin/bash",
+      "args": [
+        "-lc",
+        "exec python3 \"$HOME/.vd/skills/skills/drawio-skill/scripts/diagramctl_mcp.py\""
+      ]
     }
   }
 }

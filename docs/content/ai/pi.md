@@ -119,7 +119,7 @@ Structured (the daily planner) is configured in the stowed
 }
 ```
 
-The same file holds every pi MCP server, so there is no separate `mcp-adapter.json`: also `rex-community` (the read-only [Rex community MCP](https://www.superlogical.com/rex/docs/beta/community-mcp), signed in with the Rex Beta Discord account), `ticket`, and `paper` (`$HOME/.paper/bin/paper mcp`). Paper needs Paper Desktop on that machine. Do not also add the remote Paper URL. Each server signs in once per machine with `mcp({ action: "auth-start", server: "<name>" })`; tokens stay in `~/.pi/agent/mcp-auth.json`, which is not tracked.
+The same file holds every pi MCP server, so there is no separate `mcp-adapter.json`: also `rex-community` (the read-only [Rex community MCP](https://www.superlogical.com/rex/docs/beta/community-mcp), signed in with the Rex Beta Discord account), `ticket`, `paper` (`$HOME/.paper/bin/paper mcp`), and `drawio` (the drawio-skill's file-only `diagramctl_mcp.py`; it never opens the desktop app). Paper needs Paper Desktop on that machine. Do not also add the remote Paper URL. Each server signs in once per machine with `mcp({ action: "auth-start", server: "<name>" })`; tokens stay in `~/.pi/agent/mcp-auth.json`, which is not tracked.
 
 OAuth uses Structured Cloud (email OTP). Tokens live in the OS credential store,
 not in this repo. `scope` must stay `email` - extra scopes fail on Structured's
