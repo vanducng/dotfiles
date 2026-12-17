@@ -10,7 +10,9 @@ if (!pkgDir || !extFile) { console.error("usage: pi-tool-aliases.check.mjs <pi p
 // pi-ai is installed beside pi-coding-agent in the same node_modules/@earendil-works directory.
 const fromPkg = rel => pathToFileURL(path.join(path.resolve(pkgDir), rel)).href;
 const sdk = await import(fromPkg("dist/index.js"));
-const ai = await import(fromPkg("../pi-ai/dist/compat.js"));
+// pi-ai sits beside the package in Pi's managed install, and inside it in a global npm install (CI).
+const aiDir = ["../pi-ai", "node_modules/@earendil-works/pi-ai"].find(rel => fs.existsSync(path.join(pkgDir, rel)));
+const ai = await import(fromPkg(`${aiDir ?? "../pi-ai"}/dist/compat.js`));
 const { DEFAULT_ALIASES, loadAliases } = await import(pathToFileURL(path.resolve(extFile)).href);
 
 let pass = 0, fail = 0;

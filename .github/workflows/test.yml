@@ -1,0 +1,70 @@
+# The repo's checks (make ci-test) on every pull request and on main. make test adds deps, which lists a
+# workstation's own tools (atuin, herdr, ...) and so does not belong on a runner.
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    # The checks take about 3 minutes; macOS arm64 runners can queue past 15 (two runs were cancelled there, 0 steps)
+    timeout-minutes: 30
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+      HOMEBREW_NO_ENV_HINTS: 1
+      # lua@5.4, not lua (5.5): yazi runs its plugins on Lua 5.4, and 5.5 rejects code valid there (read-only loop variables)
+      # bash: the scripts are #!/usr/bin/env bash and use bash 4+ (mapfile, associative arrays); macOS ships 3.2
+      # coreutils: gtimeout, for the tests that bound a run
+      BREW_TOOLS: bash coreutils stow jq yq neovim lua@5.4 luajit yazi tmux shellcheck ripgrep
+      PI_VERSION: 1.10.0
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Cache Homebrew downloads and npm
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/Library/Caches/Homebrew/downloads
+            ~/.npm
+          key: test-${{ runner.os }}-${{ hashFiles('.github/workflows/test.yml') }}
+
+      - name: Install tools
+        run: |
+          brew install $BREW_TOOLS
+          echo "$(brew --prefix lua@5.4)/bin" >> "$GITHUB_PATH"
+          npm install -g "@earendil-works/pi-coding-agent@$PI_VERSION"
+          # The pi extension tests look for Pi's managed install; here Pi is the npm package
+          echo "PI_CODING_AGENT_PACKAGE=$(npm root -g)/@earendil-works/pi-coding-agent" >> "$GITHUB_ENV"
+
+      - name: make ci-test
+        run: make ci-test
+
+      # make stops at the first failing script, and a set -e script can fail without a word: rerun each one alone and
+      # show the end of an xtrace for those that fail.
+      - name: Show failing script tests
+        if: failure()
+        run: |
+          make -n script-test | sed 's/^@//' | while IFS= read -r cmd; do
+            bash -c "$cmd" > /tmp/script-test.out 2>&1 < /dev/null && continue
+            echo "::group::FAILED: $cmd"
+            tail -20 /tmp/script-test.out
+            echo "--- xtrace (last 40 lines)"
+            # shellcheck disable=SC2086
+            case $cmd in ./*.sh*) bash -x $cmd 2>&1 < /dev/null | tail -40 ;; esac
+            echo "::endgroup::"
+          done

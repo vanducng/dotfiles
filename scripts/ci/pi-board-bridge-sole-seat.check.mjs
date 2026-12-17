@@ -10,7 +10,9 @@ const [pkgDir, extFile] = process.argv.slice(2);
 if (!pkgDir || !extFile) { console.error("usage: pi-board-bridge-sole-seat.check.mjs <pi package dir> <extension file>"); process.exit(2); }
 const fromPkg = rel => pathToFileURL(path.join(path.resolve(pkgDir), rel)).href;
 const sdk = await import(fromPkg("dist/index.js"));
-const ai = await import(fromPkg("../pi-ai/dist/compat.js"));
+// pi-ai sits beside the package in Pi's managed install, and inside it in a global npm install (CI).
+const aiDir = ["../pi-ai", "node_modules/@earendil-works/pi-ai"].find(rel => fs.existsSync(path.join(pkgDir, rel)));
+const ai = await import(fromPkg(`${aiDir ?? "../pi-ai"}/dist/compat.js`));
 
 let pass = 0, fail = 0;
 const ok = (name, cond, info = "") => { cond ? pass++ : fail++; console.log(`  ${cond ? "✓" : "✗"} ${name}${cond || !info ? "" : `  (${info})`}`); };

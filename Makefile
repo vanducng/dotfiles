@@ -16,7 +16,7 @@ SHELL := /bin/bash
 DOTFILES_OVERLAY ?= $(HOME)/.dotfiles-overlay
 export DOTFILES_OVERLAY
 
-.PHONY: setup rex-hooks rex-hooks-apply help stow-folders stow-install stow-uninstall stow-status setup-herdr setup-tinycast setup-rex setup-rex-linux release test validate deps platform-test script-test linux-deps linux-desktop linux-homelab bootstrap-linux ensure-home-repos
+.PHONY: setup rex-hooks rex-hooks-apply help stow-folders stow-install stow-uninstall stow-status setup-herdr setup-tinycast setup-rex setup-rex-linux release test ci-test validate deps platform-test script-test linux-deps linux-desktop linux-homelab bootstrap-linux ensure-home-repos
 
 help:
 	@echo "Dotfiles Management"
@@ -177,7 +177,7 @@ setup-herdr:
 	@herdr integration status | grep '^droid:'
 
 # CI/CD Testing
-TEST_TARGETS := test validate deps platform-test script-test
+TEST_TARGETS := test ci-test validate deps platform-test script-test
 # The tests run tools under a temporary HOME, where mise has neither installs nor trust records, so a mise shim
 # (python3 in rex-hooks-sync) stops on an untrusted mise.toml. Keep the caller's installs, trust only this repo's
 # mise.toml, and read no config above the repo (a worktree inside another mise project).
@@ -188,8 +188,12 @@ $(TEST_TARGETS): export MISE_CEILING_PATHS := $(abspath $(CURDIR)/..)
 # the wrapper treats empty as unset (make 3.81, macOS's, has no target-specific unexport).
 $(TEST_TARGETS): export PI_WRAPPER_ACTIVE :=
 
-test: validate deps platform-test script-test
+# make test checks this host's tools (deps), then the repo. CI runs only the repo's checks, make ci-test: deps lists a
+# workstation's own tools, which a runner does not have (.github/workflows/test.yml).
+test: deps ci-test
 	@echo "All tests passed!"
+
+ci-test: validate platform-test script-test
 
 validate:
 	@./scripts/ci/validate.sh
