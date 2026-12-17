@@ -177,6 +177,17 @@ setup-herdr:
 	@herdr integration status | grep '^droid:'
 
 # CI/CD Testing
+TEST_TARGETS := test validate deps platform-test script-test
+# The tests run tools under a temporary HOME, where mise has neither installs nor trust records, so a mise shim
+# (python3 in rex-hooks-sync) stops on an untrusted mise.toml. Keep the caller's installs, trust only this repo's
+# mise.toml, and read no config above the repo (a worktree inside another mise project).
+$(TEST_TARGETS): export MISE_DATA_DIR := $(or $(MISE_DATA_DIR),$(or $(XDG_DATA_HOME),$(HOME)/.local/share)/mise)
+$(TEST_TARGETS): export MISE_TRUSTED_CONFIG_PATHS := $(CURDIR)
+$(TEST_TARGETS): export MISE_CEILING_PATHS := $(abspath $(CURDIR)/..)
+# A pi session exports PI_WRAPPER_ACTIVE to every command it runs, which makes the pi wrapper skip Pi's managed install;
+# the wrapper treats empty as unset (make 3.81, macOS's, has no target-specific unexport).
+$(TEST_TARGETS): export PI_WRAPPER_ACTIVE :=
+
 test: validate deps platform-test script-test
 	@echo "All tests passed!"
 
