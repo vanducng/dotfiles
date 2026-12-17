@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.52.0](https://github.com/vanducng/dotfiles/compare/v0.51.0...v0.52.0) (2026-12-17)
+
+
+### Features
+
+* **pi:** board-bridge prints a document note's key and state ([#325](https://github.com/vanducng/dotfiles/issues/325)) ([61149ff](https://github.com/vanducng/dotfiles/commit/61149ff7c11b6a7117864694f929aa01c1e2c01b))
+* **pi:** board-bridge prints answers to question cards ([#326](https://github.com/vanducng/dotfiles/issues/326)) ([04e8648](https://github.com/vanducng/dotfiles/commit/04e864812661a3aac954e0cfca32a76d9801cbbf))
+* pin Paper, draw.io and Grok Build to their own desktops, add drawio MCP ([a608b84](https://github.com/vanducng/dotfiles/commit/a608b8473519ee67280586859c8b8fa72a4a2de7))
+
+
+### Bug Fixes
+
+* **ci:** make test passes on main again ([#327](https://github.com/vanducng/dotfiles/issues/327)) ([1fc68de](https://github.com/vanducng/dotfiles/commit/1fc68def4e72ebe21fc2e148bb49718e43700a7c))
+* **pi:** CI runs the repo checks; pi works from inside a pi session ([#328](https://github.com/vanducng/dotfiles/issues/328)) ([b5b503d](https://github.com/vanducng/dotfiles/commit/b5b503d4566065486be786edbd7dbd418114314f))
+
 ## [0.51.0](https://github.com/vanducng/dotfiles/compare/v0.50.0...v0.51.0) (2026-12-16)
 
 
