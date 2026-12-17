@@ -17,7 +17,8 @@ permissions:
 jobs:
   test:
     runs-on: macos-latest
-    timeout-minutes: 15
+    # The checks take about 3 minutes; macOS arm64 runners can queue past 15 (two runs were cancelled there, 0 steps)
+    timeout-minutes: 30
     env:
       HOMEBREW_NO_AUTO_UPDATE: 1
       HOMEBREW_NO_INSTALL_CLEANUP: 1
