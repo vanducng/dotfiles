@@ -76,6 +76,12 @@ function write(dir, sub, data) {
 
 // Anchors and quotes go on one line, so a newline in one cannot start a line of its own ("Operator, ...").
 const oneLine = value => String(value ?? "").replace(/[\r\n]+/g, " ");
+// Where a note on a document block sits after the document changed (the board page's re-anchoring); "kept" says nothing.
+const NOTE_STATES = {
+  edited: "edited: its block changed after the note was written; the quote is the text it was written on",
+  moved: "moved: its block moved to this place",
+  detached: "detached: its block is gone or no single place fits; the quote is the text it was written on",
+};
 
 function prompt(fb, dir) {
   const board = path.relative(root, dir);
@@ -88,7 +94,7 @@ function prompt(fb, dir) {
       ...(fb.quote ? [`Quote: "${oneLine(fb.quote)}"`] : []),
     ].join("\n");
   }
-  const lines = fb.notes.map((n, i) => `${i + 1}. [${oneLine(n.id)} · ${n.kind}] on ${oneLine(n.anchor) || "the board"}${n.quote ? ` (quote: "${oneLine(n.quote)}")` : ""}\n   ${n.text.replace(/\n/g, "\n   ")}`);
+  const lines = fb.notes.map((n, i) => `${i + 1}. [${oneLine(n.id)} · ${n.kind}] on ${oneLine(n.anchor) || "the board"}${n.key ? ` [${oneLine(n.key)}]` : ""}${Object.hasOwn(NOTE_STATES, n.state) ? ` (${NOTE_STATES[n.state]})` : ""}${n.quote ? ` (quote: "${oneLine(n.quote)}")` : ""}\n   ${n.text.replace(/\n/g, "\n   ")}`);
   return [
     `Board feedback from the operator, sent from the tracking board ${board} (feedback ${fb.id}).`,
     `Apply each note: change ${board}/board.json and the git records where a note asks for it, send build work to the rig's owner seat, then run \`node ${render} render ${board}\`.`,
