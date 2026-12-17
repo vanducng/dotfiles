@@ -47,6 +47,8 @@ jobs:
           brew install $BREW_TOOLS
           echo "$(brew --prefix lua@5.4)/bin" >> "$GITHUB_PATH"
           npm install -g "@earendil-works/pi-coding-agent@$PI_VERSION"
+          # The pi extension tests look for Pi's managed install; here Pi is the npm package
+          echo "PI_CODING_AGENT_PACKAGE=$(npm root -g)/@earendil-works/pi-coding-agent" >> "$GITHUB_ENV"
 
       - name: make ci-test
         run: make ci-test
