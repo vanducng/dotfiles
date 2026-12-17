@@ -46,8 +46,10 @@ jq -e '
 	(.mcpServers.Structured.oauth.clientId | not)
 ' "$agent_dir/mcp.json" >/dev/null
 # No plain GPT id under cpa: every GPT account on the gateway sits in an account group, so a plain gpt-* id
-# returns "unknown provider" there (2026-11-17). GPT goes through Pi's own openai-codex login.
-jq -e '[.providers.cpa.models[].id | select(startswith("gpt-"))] | length == 0' "$agent_dir/models.json" >/dev/null
+# returns "unknown provider" there (2026-11-17). GPT goes through Pi's own openai-codex login. The one exception is a
+# model the proxy serves from its Cursor credential, named "(Cursor)" (GPT-5.6 Sol and Terra, 2026-12-03).
+jq -e '[.providers.cpa.models[] | select((.id | startswith("gpt-")) and ((.name // "") | endswith("(Cursor)") | not))]
+	| length == 0' "$agent_dir/models.json" >/dev/null
 jq -e '
 	.providers.cpa.models[]
 	| select(.id == "grok-4.6")

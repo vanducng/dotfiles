@@ -27,7 +27,7 @@ required = [
     "[ui]",
     "[compat.claude]",
     "[mcp_servers.miudb]",
-    'permission_mode = "auto"',
+    'permission_mode = "always-approve"',  # set in Grok's settings UI (2026-10-30)
     "hooks = false",
 ]
 missing = [item for item in required if item not in text]
