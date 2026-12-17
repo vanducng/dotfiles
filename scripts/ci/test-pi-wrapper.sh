@@ -47,4 +47,26 @@ mkdir -p "$home/onpath"; ln -sf "$wrapper" "$home/onpath/pi"
 got="$(bounded env -i HOME="$home" PATH="$home/onpath:$nodes/20.11.0/bin:/usr/bin:/bin" /bin/bash "$wrapper" --version)"
 [[ "$got" == "$npm_line" ]] || fail "a managed entrypoint that calls pi again does not loop: $got"
 
+# The managed entrypoint runs `pi` as a child rather than exec'ing it: the child wrapper must not go back either.
+rm "$home/.pi/agent/bin/pi"
+stub "$home/.pi/agent/bin/pi" 'pi "$@"'
+got="$(bounded env -i HOME="$home" PATH="$home/onpath:$nodes/20.11.0/bin:/usr/bin:/bin" /bin/bash "$wrapper" --version)"
+[[ "$got" == "$npm_line" ]] || fail "a managed entrypoint that runs pi as a child does not loop: $got"
+
+# Pi itself, started through the wrapper, runs plain `pi` in its commands (a pi seat): that is a new run, not a loop,
+# so it reaches the managed install too. The real entrypoint execs the release; the fake release runs `pi --version`
+# as its direct child (as bash does for the last command of `bash -c`), through a shell, or via a grandchild.
+rm "$home/.pi/agent/bin/pi"
+stub "$home/.pi/agent/bin/pi" "exec \"$home/release/pi\" \"\$@\""
+stub "$home/release/pi" 'case "$1" in
+	direct) pi --version ;;
+	shell) sh -c "pi --version; :" ;;
+	deep) sh -c "sh -c \"pi --version; :\"; :" ;;
+	*) echo "release $*" ;;
+esac'
+for how in direct shell deep; do
+	got="$(bounded env -i HOME="$home" PATH="$home/onpath:$nodes/20.11.0/bin:/usr/bin:/bin" /bin/bash "$wrapper" "$how")"
+	[[ "$got" == "release --version" ]] || fail "plain pi from a pi session ($how) reaches the managed install: $got"
+done
+
 echo "pi wrapper test: ok"
