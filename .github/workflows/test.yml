@@ -1,0 +1,48 @@
+# The repo's checks (make ci-test) on every pull request and on main. make test adds deps, which lists a
+# workstation's own tools (atuin, herdr, ...) and so does not belong on a runner.
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+      HOMEBREW_NO_ENV_HINTS: 1
+      BREW_TOOLS: stow jq yq neovim lua luajit yazi tmux shellcheck
+      PI_VERSION: 1.10.0
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Cache Homebrew downloads and npm
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/Library/Caches/Homebrew/downloads
+            ~/.npm
+          key: test-${{ runner.os }}-${{ hashFiles('.github/workflows/test.yml') }}
+
+      - name: Install tools
+        run: |
+          brew install $BREW_TOOLS
+          npm install -g "@earendil-works/pi-coding-agent@$PI_VERSION"
+
+      - name: make ci-test
+        run: make ci-test

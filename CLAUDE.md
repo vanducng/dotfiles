@@ -25,7 +25,8 @@ make stow-install      # Install all dotfiles via stow
 make stow-uninstall    # Remove all symlinks
 make stow-<tool>       # Install single tool (e.g., make stow-nvim)
 make unstow-<tool>     # Remove single tool
-make test              # Run CI validation
+make test              # This host's tools (deps), then make ci-test
+make ci-test           # The repo's checks, as CI runs them on every PR and on main
 make validate          # Validate config syntax
 make release           # Merge the pending release PR, then pull on every Mac
 ```
