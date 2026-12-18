@@ -110,10 +110,15 @@ function prompt(fb, dir) {
   const answered = fb.notes.some(n => n.kind === "answer")
     ? [`Apply each answer in its document: check the chosen choice (\`- [x]\`), or add \`Answer: <text>\` to a free-text question, and add \`Answered: ${fb.who ? oneLine(fb.who) : "the operator"}, <YYYY-MM-DD>\` under it.`]
     : [];
+  // An idea goes to the board's ideas document word for word, once; the command reads the words from this batch.
+  const ideas = fb.notes.some(n => n.kind === "idea")
+    ? [`Add each idea note to the board's ideas document with \`node ${render} idea ${board} --feedback ${fb.id} --note <note id>\`; never type its words into ideas.md yourself.`]
+    : [];
   return [
     `Board feedback from the operator, sent from the tracking board ${board} (feedback ${fb.id}).`,
     `Apply each note: change ${board}/board.json and the git records where a note asks for it, send build work to the rig's owner seat, then run \`node ${render} render ${board}\`.`,
     ...answered,
+    ...ideas,
     "End your reply with one line per note: `<note id>: applied | deferred | needs you - <why>`.",
     "",
     ...lines,
