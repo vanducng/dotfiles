@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.53.0](https://github.com/vanducng/dotfiles/compare/v0.52.0...v0.53.0) (2026-12-18)
+
+
+### Features
+
+* **pi:** board-bridge tells the seat to file idea notes with board.cjs idea ([e9567fe](https://github.com/vanducng/dotfiles/commit/e9567fe17576d47402b723cd3d4cb0fb0befbf6c))
+* **pi:** board-bridge tells the seat to file idea notes with board.cjs idea ([bce2785](https://github.com/vanducng/dotfiles/commit/bce27852fd4a87620db45961a644953cac4bac5b))
+
 ## [0.52.0](https://github.com/vanducng/dotfiles/compare/v0.51.0...v0.52.0) (2026-12-17)
 
 
