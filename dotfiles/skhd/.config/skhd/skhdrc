@@ -41,7 +41,7 @@ meh - a : previous=$(yabai -m config mouse_follows_focus); \
           yabai -m config mouse_follows_focus "$previous"
 meh - b : open "/Applications/Bruno.app"
 meh - c : "$HOME/.config/yabai/dia-one.sh" focus
-meh - d : yabai -m space --focus 13; open "/Applications/Arc.app"
+meh - d : "$HOME/.config/yabai/dia-one.sh" focus
 meh - e : yabai -m space --focus 17; open "/Applications/ego lite.app"
 meh - t : yabai -m space --focus 12; open "/System/Volumes/Data/Applications/Discord.app"
 meh - h : yabai -m space --focus 7; open "alter://hub/chat/"

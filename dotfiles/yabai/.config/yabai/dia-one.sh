@@ -7,9 +7,7 @@ mode="${1:-dedupe}"
 if [ "$mode" = focus ]; then
   yabai -m space --focus 4 2>/dev/null || true
   id="$(yabai -m query --windows | jq -r '[.[] | select((.app | gsub("\u200e"; "")) == "Dia")] | if length == 0 then empty else (first(.[] | select(."has-focus")) // min_by(.id)).id end')"
-  if [ -n "$id" ]; then
-    yabai -m window "$id" --focus
-  else
+  if [ -z "$id" ] || ! yabai -m window "$id" --focus 2>/dev/null; then
     open "/Applications/Dia.app"
   fi
   exit 0
