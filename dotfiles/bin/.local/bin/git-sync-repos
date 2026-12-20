@@ -1,7 +1,8 @@
 #!/bin/bash
 # Keep listed clones on origin/main (or origin/master).
 # macOS: launchd StartInterval. Linux: systemd --user timer.
-# skills/dotfiles/firstmate: live under $HOME; never discard WIP (stash, update main, apply).
+# skills/dotfiles/firstmate: live under $HOME; never discard WIP (stash, update main, apply). A clone on another
+# branch or a detached HEAD is someone's work in progress: it is fetched only, never stashed or switched.
 # vault: commit WIP on main, then pull --rebase and push.
 set -u
 
@@ -93,6 +94,13 @@ sync_main() {
   branch="$(default_branch "$dir")"
   if [[ -z "$branch" ]]; then
     log "skip ${name}: no origin/main or origin/master"
+    return
+  fi
+  local cur
+  cur="$(git -C "$dir" symbolic-ref --quiet --short HEAD 2>/dev/null || true)"
+  if [[ "$cur" != "$branch" ]]; then
+    git -C "$dir" fetch --quiet origin >/dev/null 2>>"$LOG" || true
+    log "skip ${name}: on ${cur:-a detached HEAD}, not ${branch}; fetched only"
     return
   fi
   if ! stashed="$(on_main "$dir" "$branch")"; then
