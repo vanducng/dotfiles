@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.54.0](https://github.com/vanducng/dotfiles/compare/v0.53.0...v0.54.0) (2026-12-20)
+
+
+### Features
+
+* **skhd:** point meh+d at Dia instead of Arc ([7de9501](https://github.com/vanducng/dotfiles/commit/7de95012d05f2629dfe6c70aed7234e05b2b3ce3))
+
+
+### Bug Fixes
+
+* **bin:** git-sync-repos leaves a clone on a feature branch alone ([e8887c2](https://github.com/vanducng/dotfiles/commit/e8887c2e58dcf78386b271f7c324612eeda9c5de))
+
+
+### Performance Improvements
+
+* **zsh:** skip gitstatusd in OpenRig seat shells ([ebaa843](https://github.com/vanducng/dotfiles/commit/ebaa843c03e32e255f3dc5da19a183036c228b8e))
+
 ## [0.53.0](https://github.com/vanducng/dotfiles/compare/v0.52.0...v0.53.0) (2026-12-18)
 
 
