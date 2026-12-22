@@ -18,6 +18,8 @@ The gateway can put a group of accounts behind a model prefix and force it. A gr
 
 `claude-fable-5`, `claude-fable-5-1`, `claude-haiku-4-5-20251001`, `claude-opus-4-5-20251101`, `claude-opus-4-6`, `claude-opus-4-7`, `claude-opus-4-8`, `claude-opus-5`, `claude-opus-5-5`, `claude-sonnet-4-5-20250929`, `claude-sonnet-4-6`, `claude-sonnet-5`, `claude-sonnet-5-5`
 
+Added 2026-12-20: `claude-opus-5-6` and `claude-sonnet-5-6` are listed by `/v1/models`, plain and with the `cnb/` prefix, and the plain ids passed a Pi tool call (bash, then write). Their `models.json` window and output limits copy the 5.5 entries until Anthropic's numbers are checked. The `cnb/` ids returned "All credentials ... are cooling down" (rate limit) on their first call that day.
+
 Added 2026-11-10: `claude-fable-5-2` is listed by `/v1/models` and answers on `/v1/messages` and `/v1/responses` once the gateway presents Claude Code 2.1.290 or newer. Before that it returned `claude_code_version_too_old`. It is not in the counts above, which come from the 2026-10-05 probe run.
 
 ### GLM
