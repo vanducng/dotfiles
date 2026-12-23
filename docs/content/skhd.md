@@ -89,6 +89,7 @@ All application shortcuts use the `meh` key (ctrl+alt+shift) for consistency and
 | `meh + 4` | Claude | Claude desktop app on space 16 |
 | `meh + 5` | Paper | Paper desktop on the built-in display (space 18) |
 | `meh + 6` | draw.io | draw.io desktop on the built-in display (space 19) |
+| `meh + 7` | Jump Desktop | The fourth host in `~/.config/jump-desktop/names` (Fluid) on the main display, space 9 |
 | `meh + l` | Perplexity | AI search engine |
 | `meh + i` | Structured | Task and time management |
 | `meh + w` | LibreOffice | Office suite on space 10 |
