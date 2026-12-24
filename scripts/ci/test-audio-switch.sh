@@ -58,6 +58,9 @@ if grep -q '7c8e1a2b-4d3f-4a91-9b6e-0f2c8d1a5e70' "$SETUP"; then
 fi
 grep -q 'Switch Audio' "$SETUP" || fail "setup does not derive PICK_ID from the catalog"
 pass "setup derives pick id"
+grep -q 'CFBundleIdentifier' "$SETUP" && ! grep -q 'DOMAIN="com\.' "$SETUP" \
+  || fail "setup must read the defaults domain from the installed app"
+pass "setup writes the installed app's domain"
 
 workdir="$(mktemp -d "${TMPDIR:-/tmp}/audio-switch-test.XXXXXX")"
 trap 'rm -rf -- "$workdir"' EXIT

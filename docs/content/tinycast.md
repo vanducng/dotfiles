@@ -10,7 +10,9 @@ make stow-bin
 make setup-tinycast
 ```
 
-`setup-tinycast` quits Tinycast, writes `com.tinycast.app` UserDefaults, then relaunches it. Re-run after a rebuild. It refuses to steal `cmd+space` if Spotlight still owns that shortcut.
+`setup-tinycast` quits Tinycast, writes the UserDefaults of the installed app's bundle id (`com.abueammar.tinycast` since the Homebrew cask), then relaunches it. Re-run after a rebuild. It refuses to steal `cmd+space` while Spotlight owns that shortcut, which is the default on a new Mac: turn off "Show Spotlight search" in System Settings > Keyboard > Keyboard Shortcuts > Spotlight first.
+
+Rewrite and Summarize also need Quick Actions turned on in Tinycast's own settings, which asks for consent. The script does not grant that.
 
 ## Shortcuts
 
