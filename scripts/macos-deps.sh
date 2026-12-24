@@ -1,6 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Tools the stowed configs drive.
+brew install stow mise direnv zoxide starship ripgrep fd lazygit git-delta yazi gopass pinentry-mac
+brew install --cask ghostty kitty karabiner-elements hammerspoon
+
+# Homebrew refuses formulae from an untrusted third-party tap.
+desktop_formulae=(asmvik/formulae/yabai asmvik/formulae/skhd felixkratz/formulae/borders)
+if brew help trust >/dev/null 2>&1; then
+  brew trust --formula "${desktop_formulae[@]}"
+fi
+brew install "${desktop_formulae[@]}"
+
 brew install obsidian
 brew install fzf
 brew install zsh-syntax-highlighting
@@ -10,7 +21,6 @@ brew install zsh-syntax-highlighting
 brew install --cask 1password
 brew install --cask 1password-cli
 brew install firefox
-brew install koekeishiya/formulae/skhd
 brew install istat-menus
 brew install docker
 brew install docker-compose
@@ -29,7 +39,7 @@ brew install z
 brew install whatsapp
 # brew install alt-tab
 brew install neovim
-brew install --cask font-hasklug-nerd-font
+brew install --cask font-hasklug-nerd-font font-jetbrains-mono-nerd-font
 
 kitty_terminfo="/Applications/kitty.app/Contents/Resources/kitty/terminfo/kitty.terminfo"
 if [[ -r "$kitty_terminfo" ]]; then
@@ -49,14 +59,4 @@ brew install dua-cli
 # Core dependencies intentionally fail fast; Tinycast below is the only optional, guarded step.
 # Only Tinycast is guarded with a warning, everything else should abort on failure.
 # Tinycast launcher (Raycast replacement). Apple silicon, macOS 26+.
-tinycast_install_ok=true
-if brew help trust >/dev/null 2>&1; then
-  brew trust --tap abue-ammar/tinycast || tinycast_install_ok=false
-fi
-if [ "$tinycast_install_ok" = true ]; then
-  brew tap abue-ammar/tinycast || tinycast_install_ok=false
-  brew install --cask tinycast || tinycast_install_ok=false
-fi
-if [ "$tinycast_install_ok" = false ]; then
-  echo "warning: Tinycast install failed; continuing with core dependencies" >&2
-fi
+brew install --cask tinycast || echo "warning: Tinycast install failed; continuing with core dependencies" >&2
