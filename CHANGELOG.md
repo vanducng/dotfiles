@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.55.0](https://github.com/vanducng/dotfiles/compare/v0.54.0...v0.55.0) (2026-12-25)
+
+
+### Features
+
+* **hammerspoon:** create the desktops yabai pins apps to ([ff538d4](https://github.com/vanducng/dotfiles/commit/ff538d414352f4ab0eb971102c686fb6d19bfd51))
+* **pi:** add Claude Opus 5.6 and Sonnet 5.6 and default to Opus 5.6 ([f950bdf](https://github.com/vanducng/dotfiles/commit/f950bdf88ada5bf4d446a6f5a282699e508d5d2a))
+* **skhd:** open the fourth Jump Desktop host with meh+7 ([206a13a](https://github.com/vanducng/dotfiles/commit/206a13add9d8556d147863fecb37d24333977791))
+
+
+### Bug Fixes
+
+* **nvim:** set diffopt explicitly for Neovim 0.13 ([1f18902](https://github.com/vanducng/dotfiles/commit/1f189022ba0429c364d98f8f4165ca80b5acdb53))
+* **rex:** pin the vertical tabs to the left on every Mac ([80d2735](https://github.com/vanducng/dotfiles/commit/80d273520400b54f5bfa2d896c01e863678191d0))
+* **setup:** get the macOS desktop tools working on a new Mac ([5fd7952](https://github.com/vanducng/dotfiles/commit/5fd795285ddc58729de125f194f358dffbed9d4e))
+* **setup:** install and start the macOS desktop tools ([350ce9a](https://github.com/vanducng/dotfiles/commit/350ce9aaf7eae987d24914c27c6812b1a52fe230))
+* **setup:** keep macOS from reordering desktops ([6506ac1](https://github.com/vanducng/dotfiles/commit/6506ac1af6c7448d590aa29fd837970ab3155bb0))
+* **skhd:** open Zen by bundle id on meh+z ([a90b0bd](https://github.com/vanducng/dotfiles/commit/a90b0bd8f824ca975ced2469752f0dad74344135))
+* **tinycast:** write settings to the installed app's bundle id ([ecdd46e](https://github.com/vanducng/dotfiles/commit/ecdd46ed18e50dd1307b42836078db6977637761))
+
 ## [0.54.0](https://github.com/vanducng/dotfiles/compare/v0.53.0...v0.54.0) (2026-12-20)
 
 
