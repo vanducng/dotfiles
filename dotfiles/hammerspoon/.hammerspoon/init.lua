@@ -687,6 +687,35 @@ end
 hs.hotkey.bind(hyper, "q", function() cycleAppWindows(1) end)
 
 --------------------------------------------
+-- Create the desktops the yabai pins expect: open hammerspoon://fill-desktops
+--
+-- yabai cannot create desktops while SIP is on, so press Mission Control's own
+-- add button. macOS allows 16 per display. Never removes a desktop.
+--------------------------------------------
+hs.urlevent.bind("fill-desktops", function()
+	local primary, screens = hs.screen.primaryScreen(), hs.screen.allScreens()
+	for _, screen in ipairs(screens) do
+		local target = #screens == 1 and 16 or (screen == primary and 9 or 10)
+		local count = 0
+		for _, id in ipairs(hs.spaces.spacesForScreen(screen) or {}) do
+			if hs.spaces.spaceType(id) == "user" then count = count + 1 end
+		end
+		for _ = count + 1, target do
+			local ok, err = hs.spaces.addSpaceToScreen(screen, false)
+			if not ok then
+				hs.alert.show("Could not add a desktop: " .. tostring(err))
+				break
+			end
+			hs.timer.usleep(300000)
+		end
+	end
+	hs.spaces.closeMissionControl()
+	hs.timer.doAfter(2, function()
+		hs.task.new(os.getenv("HOME") .. "/.config/yabai/apply-layout.sh", nil):start()
+	end)
+end)
+
+--------------------------------------------
 -- Reload config
 --------------------------------------------
 myWatcher = hs.pathwatcher.new(os.getenv("HOME") .. "/.hammerspoon/", reloadConfig):start()
