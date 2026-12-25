@@ -78,6 +78,8 @@ return {
         spell = false, -- sets vim.opt.spell
         signcolumn = "yes", -- sets vim.opt.signcolumn to yes
         wrap = false, -- sets vim.opt.wrap
+        -- AstroNvim v6 builds this from vim.opt.diffopt:get(), which Neovim 0.13 rejects; drop on v7
+        diffopt = "internal,filler,closeoff,indent-heuristic,inline:char,algorithm:histogram,linematch:60",
         ignorecase = true, -- case insensitive search
         smartcase = true, -- case sensitive if uppercase letter in search
         -- hlsearch = true, -- highlight search results

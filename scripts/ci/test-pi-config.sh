@@ -17,7 +17,7 @@ jq empty "$agent_dir/settings.json" "$agent_dir/models.json" "$agent_dir/mcp.jso
 	"$agent_dir/themes/rose-pine-moon.json"
 jq -e '
 	.defaultProvider == "cpa" and
-	.defaultModel == "claude-opus-5-5" and
+	.defaultModel == "claude-opus-5-6" and
 	.transport == "sse"
 ' "$agent_dir/settings.json" >/dev/null
 # Pi runs each bash command in a non-interactive shell that inherits the PATH of whatever started pi (a tmux pane,

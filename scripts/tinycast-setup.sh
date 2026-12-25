@@ -3,38 +3,34 @@
 # This script is their source of truth. Re-runnable.
 set -euo pipefail
 
-DOMAIN="com.tinycast.app"
-
 command -v defaults >/dev/null || { echo "macOS only"; exit 1; }
 tinycast_was_quit=false
 pgrep -x Tinycast >/dev/null 2>&1 && tinycast_should_run=true || tinycast_should_run=false
 trap 'status=$?; if [ "$tinycast_was_quit" = true ] || { [ "$tinycast_should_run" = true ] && [ "$status" -ne 0 ]; }; then open -g -a Tinycast >/dev/null 2>&1 || true; fi; exit "$status"' EXIT
-if [ ! -d /Applications/Tinycast.app ] && [ ! -d "$HOME/Applications/Tinycast.app" ]; then
+APP=/Applications/Tinycast.app
+[ -d "$APP" ] || APP="$HOME/Applications/Tinycast.app"
+if [ ! -d "$APP" ]; then
   echo "Tinycast not installed; run scripts/macos-deps.sh"
   exit 1
 fi
+# The bundle id has changed between releases, and writes to the old one are silently ignored.
+DOMAIN="$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Contents/Info.plist")"
 
+# Ask the window server, not the plist: a shortcut never changed in Settings has no plist entry yet is on.
 spotlight_enabled="$(python3 - <<'PY'
-import plistlib
-import subprocess
+import ctypes
 
-try:
-    exported = subprocess.run(
-        ["defaults", "export", "com.apple.symbolichotkeys", "-"],
-        check=True,
-        capture_output=True,
-    )
-    data = plistlib.loads(exported.stdout)
-    hotkeys = data.get("AppleSymbolicHotKeys", {})
-    enabled = any(
-        isinstance(entry, dict)
-        and entry.get("enabled")
-        and entry.get("value", {}).get("parameters", [])[:3] == [32, 49, 1048576]
-        for entry in hotkeys.values()
-    )
-except (OSError, subprocess.CalledProcessError, plistlib.InvalidFileException):
-    enabled = False
-print("1" if enabled else "0")
+sky = ctypes.CDLL("/System/Library/PrivateFrameworks/SkyLight.framework/SkyLight")
+sky.CGSIsSymbolicHotKeyEnabled.restype = ctypes.c_bool
+
+
+def holds_cmd_space(hotkey):
+    char, key, mods = ctypes.c_uint16(), ctypes.c_uint16(), ctypes.c_uint32()
+    sky.CGSGetSymbolicHotKeyValue(hotkey, ctypes.byref(char), ctypes.byref(key), ctypes.byref(mods))
+    return sky.CGSIsSymbolicHotKeyEnabled(hotkey) and (key.value, mods.value) == (49, 0x100000)
+
+
+print("1" if any(map(holds_cmd_space, (60, 61, 64, 65))) else "0")
 PY
 )"
 # Abort rather than silently steal cmd+space from Spotlight or input-source search.
@@ -187,7 +183,7 @@ with tempfile.TemporaryDirectory() as tmpdir:
     subprocess.run(["defaults", "import", domain, frag], check=True)
 PY
 
-echo "Tinycast configured:"
+echo "Tinycast configured ($DOMAIN):"
 echo "  cmd+space    palette"
 echo "  cmd+shift+V  clipboard"
 echo "  cmd+shift+N  notes"

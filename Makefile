@@ -67,9 +67,12 @@ setup:
 	@./scripts/macos-deps.sh
 	@$(MAKE) stow-install
 	@./scripts/macos-desktop-keys.sh
+	@yabai --start-service && skhd --start-service || echo "warning: window manager services did not start"
 	@./scripts/rex-setup.sh || echo "warning: setup-rex skipped; rerun make setup-rex"
 	@./scripts/tinycast-setup.sh || echo "warning: setup-tinycast skipped; rerun make setup-tinycast"
 	@echo "Setup complete. Open a new shell (exec zsh)."
+	@echo "Allow yabai, skhd, Hammerspoon and Tinycast in System Settings > Privacy & Security > Accessibility,"
+	@echo "then run: yabai --start-service; skhd --start-service (both exit until they are allowed)."
 else
 setup: bootstrap-linux
 endif

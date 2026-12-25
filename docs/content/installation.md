@@ -77,8 +77,9 @@ brew install git stow mise
 # Install development tools
 brew install neovim fzf ripgrep fd
 
-# Install window management
-brew install yabai skhd
+# Install window management (Homebrew loads third-party taps only once trusted)
+brew trust --formula asmvik/formulae/yabai asmvik/formulae/skhd
+brew install asmvik/formulae/yabai asmvik/formulae/skhd
 
 # Install terminal emulators
 brew install --cask ghostty kitty
@@ -173,8 +174,12 @@ which zsh
 
 ### Configure Yabai
 ```bash
-# Start yabai service
-brew services start yabai
+# Start yabai (it ships its own launchd service, not a brew one)
+yabai --start-service
+
+# Grant Accessibility: System Settings > Privacy & Security > Accessibility
+# It exits until it is allowed, so start it again afterwards
+yabai --start-service
 
 # Install scripting addition (requires password)
 sudo yabai --install-sa
@@ -185,12 +190,8 @@ yabai --check-sa
 
 ### Configure SKHD
 ```bash
-# Start skhd service
-brew services start skhd
-
-# Grant accessibility permissions
-# System Preferences → Security & Privacy → Privacy → Accessibility
-# Add and enable: /usr/local/bin/skhd (or /opt/homebrew/bin/skhd)
+# Start skhd, allow it in the same Accessibility list, then start it again
+skhd --start-service
 
 # Verify skhd is running
 ps aux | grep skhd
@@ -358,7 +359,7 @@ nvim
 ### Check Services
 ```bash
 # Verify all services are running
-brew services list | grep -E "(yabai|skhd)"
+launchctl list | grep -E "(yabai|skhd)"
 
 # Check process status
 ps aux | grep -E "(yabai|skhd|herdr)"
@@ -410,11 +411,11 @@ chmod +x ~/dotfiles/scripts/*
 brew services list
 
 # Restart services
-brew services restart yabai
-brew services restart skhd
+yabai --restart-service
+skhd --restart-service
 
-# Check logs
-tail -f /usr/local/var/log/yabai/yabai.err.log
+# Check logs ("accessibility" here means the grant is missing)
+tail /tmp/yabai_$USER.err.log /tmp/skhd_$USER.err.log
 ```
 
 #### Plugins Not Installing
