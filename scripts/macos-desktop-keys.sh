@@ -9,3 +9,9 @@ for i in "${!keycodes[@]}"; do
     "<dict><key>enabled</key><true/><key>value</key><dict><key>parameters</key><array><integer>$((49 + i))</integer><integer>${keycodes[$i]}</integer><integer>524288</integer></array><key>type</key><string>standard</string></dict></dict>"
 done
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+
+# yabai pins apps by desktop number, so macOS must not reorder desktops by recent use.
+if [ "$(defaults read com.apple.dock mru-spaces 2>/dev/null)" != "0" ]; then
+  defaults write com.apple.dock mru-spaces -bool false
+  killall Dock
+fi
