@@ -25,6 +25,7 @@ node="rex-$label"
 defaults write "$DOMAIN" Workspace.terminalOptionKeyBehavior -string actsAsAlt
 # The sidebar (C-x b, cmd+b) only exists with vertical tabs.
 defaults write "$DOMAIN" Workspace.tabStyle -string vertical
+defaults write "$DOMAIN" Workspace.sidebarPosition -string left
 defaults write "$DOMAIN" Workspace.paneDensity -string compact
 # Sound when an agent finishes or waits on you, including OpenRig seats (rexboard hook).
 defaults write "$DOMAIN" Workspace.playsProgramActivitySounds -bool true
@@ -74,5 +75,5 @@ current="$("$REX" server status --json | /usr/bin/python3 -c 'import json,sys; p
 # layout.lua's sessions at the top of the sidebar; a rerun leaves the running ones alone.
 "$REX" do "$HOME/.config/rex/actions.lua" --action session_layout >/dev/null \
   || echo "Rex session layout failed; rerun: rex do ~/.config/rex/actions.lua --action session_layout"
-echo "Rex: $node, Option acts as Alt, vertical tabs, compact panes, config reloaded (quit and reopen Rex to apply app settings)"
+echo "Rex: $node, Option acts as Alt, vertical tabs on the left, compact panes, config reloaded (quit and reopen Rex to apply app settings)"
 [ -z "$hosts_hex" ] || echo "Remote Hosts updated; quit and reopen Rex to see them"
