@@ -1,6 +1,10 @@
 require("actions")
 require("hosts")
 
+rex.set("resume.trust.openrig-tiles", {
+  command = { "/bin/sh", rex.match.under((os.getenv("HOME") or "") .. "/.openrig/run/rex-tiles") },
+})
+
 -- Physical keys, so the bindings survive a non-ASCII input source.
 local function key(s)
   return (s:gsub("(%w+)$", function(k)
