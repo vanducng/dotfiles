@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.56.0](https://github.com/vanducng/dotfiles/compare/v0.55.0...v0.56.0) (2026-12-31)
+
+
+### Features
+
+* **rex:** trust OpenRig tile files for pane resume ([07f06c8](https://github.com/vanducng/dotfiles/commit/07f06c8c16eb0f277083383edb7c18843d6bf72c))
+
 ## [0.55.0](https://github.com/vanducng/dotfiles/compare/v0.54.0...v0.55.0) (2026-12-25)
 
 
