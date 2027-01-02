@@ -176,3 +176,12 @@ command = "/bin/bash"
 args = ["-lc", "exec python3 \"$HOME/.vd/skills/skills/drawio-skill/scripts/diagramctl_mcp.py\""]
 enabled = true
 startup_timeout_sec = 30
+
+[mcp_servers.cashflow]
+url = "https://cashflow.dataplanelabs.com/mcp"
+enabled = true
+startup_timeout_sec = 30
+
+[mcp_servers.cashflow.env_http_headers]
+"CF-Access-Client-Id" = "CF_ACCESS_CLIENT_ID"
+"CF-Access-Client-Secret" = "CF_ACCESS_CLIENT_SECRET"

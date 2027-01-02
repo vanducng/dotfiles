@@ -10,6 +10,13 @@
     "ticket": {
       "url": "https://ticket.dataplanelabs.com/api/mcp"
     },
+    "cashflow": {
+      "url": "https://cashflow.dataplanelabs.com/mcp",
+      "headers": {
+        "CF-Access-Client-Id": "${CF_ACCESS_CLIENT_ID}",
+        "CF-Access-Client-Secret": "${CF_ACCESS_CLIENT_SECRET}"
+      }
+    },
     "rex-community": {
       "url": "https://www.superlogical.com/rex/community-mcp"
     },
