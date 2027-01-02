@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.57.0](https://github.com/vanducng/dotfiles/compare/v0.56.0...v0.57.0) (2027-01-02)
+
+
+### Features
+
+* add cashflow read-only MCP client config ([ccc2738](https://github.com/vanducng/dotfiles/commit/ccc27387fe7f1426424de92ce47a3b256f8a30f9))
+
+
+### Bug Fixes
+
+* **rexboard:** ask OpenRig for a host by its id when the Rex label differs ([0cd0c1e](https://github.com/vanducng/dotfiles/commit/0cd0c1e0a0231b1d0847079ca99b59b53a11d54b))
+* **rex:** keep the board popup's size over a zoomed pane ([faa8339](https://github.com/vanducng/dotfiles/commit/faa83390acb8193085d2f702a83b88f7e490f969))
+* **yabai:** hide the focus border while Mission Control is open ([0bb4e3c](https://github.com/vanducng/dotfiles/commit/0bb4e3c0dff83a6aa36237d54dec428545bbc05a))
+
 ## [0.56.0](https://github.com/vanducng/dotfiles/compare/v0.55.0...v0.56.0) (2026-12-31)
 
 
