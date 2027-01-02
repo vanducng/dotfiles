@@ -218,6 +218,9 @@ yabai -m signal --add event=window_created \
 # JankyBorders: thin violet stroke on the focused window only.
 # -----------------------------------------------------------------------------
 borders active_color=0xffd4a4ff inactive_color=0x00000000 width=2.0 style=round 2>/dev/null &
+# Mission Control shrinks the windows but the border stays where the window was: hide it until Mission Control closes.
+yabai -m signal --add label=borders_mc_hide event=mission_control_enter action="borders active_color=0x00000000"
+yabai -m signal --add label=borders_mc_show event=mission_control_exit action="borders active_color=0xffd4a4ff"
 
 # -----------------------------------------------------------------------------
 # Debug
