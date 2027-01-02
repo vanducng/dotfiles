@@ -80,8 +80,7 @@ actions.agent_pick.run(context)
 cmd = layer.layout.block.options.command
 assert(cmd[8] == "/mac/rexboard" and cmd[9] == "", "a local pane runs the board here, no ssh")
 actions.agent_pick.run({ session_id = "z", block_id = "source", client_id = "app" })
-assert(layer.bounds[1] == 0 and layer.bounds[3] == 1 and layer.bounds.fill_zoomed == nil,
-  "over a zoomed pane the board fills the window, so the unzoomed tabs never show")
+assert(layer.bounds[1] == 0.08 and layer.bounds[3] == 0.84, "over a zoomed pane the board keeps its popup size")
 assert(layer.layout.block.options.command[6] == "1", "and re-zooms the pane on quit")
 assert(layer.layout.block.options.command[10] == "z", "and names its session for a jump's re-zoom")
 
