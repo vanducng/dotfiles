@@ -12,11 +12,15 @@ tmp=$(mktemp -d) || exit 1
 pids=
 trap 'kill $pids 2>/dev/null; rm -rf "$tmp"' EXIT
 
-# A Rex host's label is its OpenRig host id. Other hosts are asked in the background and get
+# A Rex host's label is its OpenRig host id, unless fleet/machines.yaml in the workspace gives the
+# machine with that ssh_alias another openrig_id. Other hosts are asked in the background and get
 # until 12 s after this host answers, inside the extension's 15 s timeout (a remote `rig ps` takes
 # 0.6 to 4 s and more under load). A host that fails or is too slow keeps its last answer for
 # 10 minutes, so its rows keep their rig and project instead of flapping to "-"; an asleep host
 # (ssh waits 10 s to connect) only goes stale.
+workspace=$(printf '%s' "$req" | jq -r '.settings.workspace // empty')
+workspace=${workspace:-${PROJECTS_ROOT:-$HOME/projects}}
+case $workspace in \~/*) workspace=$HOME/${workspace#\~/} ;; esac
 cache=${XDG_CACHE_HOME:-$HOME/.cache}/rexboard-openrig
 mkdir -p "$cache" 2>/dev/null
 printf '%s' "$req" | jq -r '[.rows[].host | select(. != "local")] | unique | .[]' >"$tmp/hosts"
@@ -24,7 +28,8 @@ n=0
 while IFS= read -r host; do
   n=$((n + 1))
   printf '%s' "$host" >"$tmp/$n.host"
-  rig ps --nodes -A --json --host "$host" --fields "$fields" >"$tmp/$n.json" 2>/dev/null &
+  id=$(label=$host yq -r '.machines[] | select(.ssh_alias == strenv(label)) | .openrig_id // ""' "$workspace/fleet/machines.yaml" 2>/dev/null)
+  rig ps --nodes -A --json --host "${id:-$host}" --fields "$fields" >"$tmp/$n.json" 2>/dev/null &
   pids="$pids $!"
 done <"$tmp/hosts"
 
@@ -60,9 +65,6 @@ for pid in $pids; do
   merged=$(printf '%s' "$nodes" | jq -c --argjson more "$more" '. + $more' 2>/dev/null) && nodes=$merged
 done
 
-workspace=$(printf '%s' "$req" | jq -r '.settings.workspace // empty')
-workspace=${workspace:-${PROJECTS_ROOT:-$HOME/projects}}
-case $workspace in \~/*) workspace=$HOME/${workspace#\~/} ;; esac
 projects='{}'
 if [ -f "$workspace/workspace.yaml" ]; then
   if ! { yaml=$(yq -o=json '.projects // []' "$workspace/workspace.yaml" 2>/dev/null) &&

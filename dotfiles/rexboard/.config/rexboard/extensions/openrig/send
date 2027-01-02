@@ -26,7 +26,14 @@ if [ -n "$wait" ] && ! [ "$wait" -le "$max_wait" ] 2>/dev/null; then
   exit 2
 fi
 set -- send
-[ "$host" = local ] || set -- "$@" --host "$host"
+if [ "$host" != local ]; then
+  # The same label to OpenRig host id lookup as adapter.
+  workspace=$(setting workspace)
+  workspace=${workspace:-${PROJECTS_ROOT:-$HOME/projects}}
+  case $workspace in \~/*) workspace=$HOME/${workspace#\~/} ;; esac
+  id=$(label=$host yq -r '.machines[] | select(.ssh_alias == strenv(label)) | .openrig_id // ""' "$workspace/fleet/machines.yaml" 2>/dev/null)
+  set -- "$@" --host "${id:-$host}"
+fi
 set -- "$@" --verify
 [ -z "$wait" ] || set -- "$@" --wait-for-idle "$wait"
 if [ -n "${OPENRIG_SESSION_NAME:-}" ]; then

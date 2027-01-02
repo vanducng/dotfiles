@@ -25,6 +25,15 @@ got=$(printf '%s' "$request" | PATH="$FIX/bin:$PATH" "$EXT/adapter")
 $(diff <(printf '%s' "$got" | jq -S .) <(jq -S . "$FIX/expected.json") || true)"
 pass "title, label and session matches; ambiguous, plain, wrong-host and unreachable rows left out; project, session and status"
 
+# A Rex label that is not the OpenRig id is looked up by ssh_alias in the workspace's fleet/machines.yaml.
+mkdir -p "$TMP/aliasws/fleet"
+cp "$FIX/workspace.yaml" "$TMP/aliasws/"
+printf 'machines:\n  a:\n    ssh_alias: mini-alias\n    openrig_id: mini\n' >"$TMP/aliasws/fleet/machines.yaml"
+got=$(printf '%s' "$request" | jq -c --arg ws "$TMP/aliasws" '.settings.workspace = $ws
+  | .rows |= map(if .host == "mini" then .host = "mini-alias" else . end)' | PATH="$FIX/bin:$PATH" "$EXT/adapter")
+[ "$(printf '%s' "$got" | jq -S .)" = "$(jq -S . "$FIX/expected.json")" ] || fail "an aliased host changed the answer: $got"
+pass "a Rex label with another openrig_id in machines.yaml is asked by that id"
+
 # A host that hangs (asleep, off the network) loses only its own rows, inside the 15 s timeout.
 asleep=$(printf '%s' "$request" | jq -c '.rows += [.rows[0] + {key: "asleep/b-title", host: "asleep"}]')
 start=$SECONDS
@@ -83,6 +92,8 @@ send local dev-impl@api "hello there" >/dev/null
 [ "$(sent)" = "sender=<unset> arg=--verify arg=-- arg=dev-impl@api arg=hello there" ] || fail "local send: $(sent)"
 send host-b lead-owner@web "hello there" >/dev/null
 [ "$(sent)" = "sender=<unset> arg=--host arg=host-b arg=--verify arg=-- arg=lead-owner@web arg=hello there" ] || fail "remote send: $(sent)"
+send mini-alias lead-owner@web "hello there" "{\"workspace\": \"$TMP/aliasws\"}" >/dev/null
+[ "$(sent)" = "sender=<unset> arg=--host arg=mini arg=--verify arg=-- arg=lead-owner@web arg=hello there" ] || fail "aliased send: $(sent)"
 pass "send: local without --host, another host with --host HOST, --verify, session and text after --"
 
 for text in "-rf --help" "it's \"quoted\"; \$(touch pwned) \`id\` *" "日本語 🙂 é" "  padded  " "--host evil"; do
